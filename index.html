@@ -43,6 +43,13 @@ summary{cursor:pointer;font-weight:600;list-style:none}
 summary:after{content:'+';float:right;color:#2851aa}
 details[open] summary:after{content:'−'}
 footer{padding:6px 0 24px}
+.helper{background:#f2f6ff;border-radius:16px;padding:20px;margin:0 0 20px}
+.helper .row{flex-wrap:wrap}
+.helper .go{background:#20479f;color:white;padding:11px 16px}
+.helper .go:hover{background:#153572}
+.helper details{padding-bottom:0}
+.helper li{margin-bottom:10px}
+.helper code{overflow-wrap:anywhere}
 :focus-visible{outline:3px solid #108cab;outline-offset:3px}
 @media(max-width:720px){.grid{grid-template-columns:1fr;gap:20px;padding:22px 0}header svg{display:none}nav button{font-size:14px}article{padding:16px 4%}aside{padding:18px}.top{padding:14px 1%}h2{font-size:20px}}
 </style>
@@ -75,7 +82,23 @@ footer{padding:6px 0 24px}
 <a class="go" id="launch" href="https://orus.bir.gov.ph/search/tinverification" target="_blank" rel="noopener noreferrer">Open BIR verification ↗</a>
 <p class="hint">Opens a separate window · <a href="https://orus.bir.gov.ph/search/tinverification" target="_blank" rel="noopener noreferrer">Use a new tab</a></p>
 </aside>
-</div><details><summary>Seeing “Max challenge attempts exceeded”?</summary><p>Refresh the ORUS window once. If the message returns, close it and try again later. No taxpayer result was returned.</p></details>
+</div>
+<div class="helper" id="paste-helper">
+<div class="row"><h2>Paste Helper for Edge &amp; Chrome</h2>
+<a class="go" href="paste-helper-1.3.0.zip" download>Download ZIP · v1.3.0</a></div>
+<p>Paste a nine-digit TIN or full name directly into ORUS. This optional desktop extension requires manual installation in the browser you use for ORUS.</p>
+<details><summary>How to install and use Paste Helper</summary>
+<ol>
+<li>Download the ZIP and extract it to a folder you’ll keep.</li>
+<li>In the address bar, enter <code>edge://extensions/</code> for Edge or <code>chrome://extensions/</code> for Chrome.</li>
+<li>Turn on <b>Developer mode</b>, select <b>Load unpacked</b> and choose the extracted folder containing <code>manifest.json</code>.</li>
+<li>Refresh ORUS in that same browser. Look for <b>Paste details · v1.3</b>.</li>
+</ol>
+<p>Start with a blank Individual form. Paste all nine digits into the first TIN box. Paste a full name into First Name. The helper treats the last two words as middle name and surname. For compound names, use <b>Last, First, Middle</b>.</p>
+<p>Review every field before completing the CAPTCHA and submitting. The helper fills fields on ORUS and does not save or submit your details.</p>
+</details>
+</div>
+<details><summary>Seeing “Max challenge attempts exceeded”?</summary><p>Refresh the ORUS window once. If the message returns, close it and try again later. No taxpayer result was returned.</p></details>
 </section>
 <section class="other" hidden>
 <h2>Find your own TIN</h2>

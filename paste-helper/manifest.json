@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "TIN Check – Paste Helper",
+  "version": "1.3.0",
+  "description": "Paste individual taxpayer details into ORUS for review. No storage or automatic submission.",
+  "content_scripts": [{
+    "matches": ["https://orus.bir.gov.ph/*"],
+    "run_at": "document_start",
+    "all_frames": true,
+    "js": ["helper.js"]
+  }]
+}
