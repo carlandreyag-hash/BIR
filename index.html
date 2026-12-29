@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TIN Check | Independent guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:#122951;font:16px/1.5 "Segoe UI",sans-serif}
+main{width:min(1050px,94%);margin:auto}
+.top,.row,label,.brand{display:flex;align-items:center;gap:12px}
+.top,.row{justify-content:space-between}
+.top{padding:20px 0;color:#526685;font-size:14px}
+.brand{font-size:21px;letter-spacing:-.6px;color:#112e64}
+header{background:linear-gradient(110deg,#102554,#1745a0);color:white;display:flex;align-items:center;justify-content:space-between;padding:28px 5%;border-radius:22px 22px 0 0;overflow:hidden}
+header svg{width:29%;max-width:245px}
+small{font-size:12px;font-weight:700;letter-spacing:1.6px;color:#ffda72}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.1;margin:10px 0;letter-spacing:-1.5px}
+header p{color:#dbe8ff;margin:0;max-width:500px}
+article{background:white;padding:28px 5% 14px;border-radius:0 0 22px 22px;box-shadow:0 12px 35px #1729520d}
+nav{display:flex;gap:5px;padding:5px;background:#eef3fa;border-radius:14px}
+button{cursor:pointer;font:inherit;font-weight:600;border:none;color:#405575;background:none}
+nav button{flex:1;padding:11px 2px;border-radius:10px}
+nav button:hover{background:#e0e9fa}
+nav button[aria-pressed=true]{background:#20479f;color:white;box-shadow:0 3px 6px #12336a26}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:6%;align-items:center;padding:32px 0}
+h2{margin:0;font-size:22px;letter-spacing:-.5px}
+p{color:#50627f;margin:8px 0 18px}
+#count{color:#2255af;font-size:14px;font-weight:600}
+progress{width:100%;height:6px;appearance:none;border:0;display:block;margin:14px 0;background:#e8eef8;border-radius:6px;overflow:hidden}
+progress::-webkit-progress-bar{background:#e8eef8}
+progress::-webkit-progress-value{background:#168067}
+label{cursor:pointer;padding:8px 0;font-weight:500}
+input{width:20px;height:20px;margin:0;accent-color:#11775f}
+label:has(:checked){color:#11775f}
+aside{padding:24px;background:#f2f6ff;border:1px solid #dfe8fb;border-radius:16px}
+a{color:#194eaa}
+.go{display:block;text-align:center;background:#ffca38;color:#122951;font-weight:700;padding:14px;border-radius:10px;text-decoration:none}
+.go:hover{background:#ffda69}
+.hint,footer{font-size:14px;text-align:center;color:#536782;margin:12px 0 0}
+.other{padding:28px 0;max-width:680px;margin:auto}
+details{border-top:1px solid #e1e7f1;padding:15px 0}
+summary{cursor:pointer;font-weight:600;list-style:none}
+summary:after{content:'+';float:right;color:#2851aa}
+details[open] summary:after{content:'−'}
+footer{padding:6px 0 24px}
+:focus-visible{outline:3px solid #108cab;outline-offset:3px}
+@media(max-width:720px){.grid{grid-template-columns:1fr;gap:20px;padding:22px 0}header svg{display:none}nav button{font-size:14px}article{padding:16px 4%}aside{padding:18px}.top{padding:14px 1%}h2{font-size:20px}}
+</style>
+<main>
+<div class="top"><b class="brand"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true"><path fill="#20479f" d="M17 0 33 6V16Q33 28 17 36Q1 28 1 16V6Z"/><path d="m9 17 6 6 11-12" stroke="#ffda59" stroke-width="4" fill="none"/></svg>TIN Check</b>Independent guide</div>
+<header><div><small>PHILIPPINES</small><h1>Check a taxpayer’s TIN</h1><p>Prepare the details here. Enter them only on the official BIR website to see the result.</p></div>
+<svg viewBox="0 0 260 160" aria-hidden="true">
+<circle cx="140" cy="80" r="78" fill="#fff" opacity=".07"/>
+<g transform="rotate(-9 120 80)"><rect x="31" y="24" width="180" height="114" rx="14" fill="#739eea"/><rect x="31" y="18" width="180" height="114" rx="14" fill="#fff"/><rect x="46" y="36" width="55" height="61" rx="7" fill="#deebff"/><circle cx="73" cy="55" r="12" fill="#5984d7"/><path d="M52 90Q53 70 73 70T94 90" fill="#5984d7"/><path d="M119 43h64M119 63h43M119 83h60M50 113h80" stroke="#b4ccf6" stroke-width="8" stroke-linecap="round"/></g>
+<path d="m204 112 32 32" stroke="#ffcb39" stroke-width="17" stroke-linecap="round"/><circle cx="180" cy="89" r="38" fill="#142f6e" stroke="#ffcb39" stroke-width="10"/><path d="m164 88 12 12 21-24" fill="none" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></header>
+<article>
+<nav aria-label="Choose a verification route">
+<button aria-pressed="true">I have a TIN</button>
+<button aria-pressed="false">I need my TIN</button>
+<button aria-pressed="false">Only a name</button>
+</nav>
+<div aria-live="polite">
+<section>
+<div class="grid"><div>
+<div class="row"><h2>Details to prepare</h2><span id="count">0 of 4 ready</span></div>
+<progress max="4" value="0" aria-label="Details ready"></progress>
+<label><input type="checkbox">Nine-digit TIN</label>
+<label><input type="checkbox">Full registered name and any suffix</label>
+<label><input type="checkbox">Gender</label>
+<label><input type="checkbox">Date of birth</label>
+</div><aside>
+<h2>Verify with BIR</h2>
+<p>In ORUS, select <b>Individual</b>, fill in the details, complete the CAPTCHA and select <b>Verify</b>.</p>
+<a class="go" id="launch" href="https://orus.bir.gov.ph/search/tinverification" target="_blank" rel="noopener noreferrer">Open BIR verification ↗</a>
+<p class="hint">Opens a separate window · <a href="https://orus.bir.gov.ph/search/tinverification" target="_blank" rel="noopener noreferrer">Use a new tab</a></p>
+</aside>
+</div><details><summary>Seeing “Max challenge attempts exceeded”?</summary><p>Refresh the ORUS window once. If the message returns, close it and try again later. No taxpayer result was returned.</p></details>
+</section>
+<section class="other" hidden>
+<h2>Find your own TIN</h2>
+<p>Use BIR’s Revie inquiry service. Have a government-issued photo ID ready and follow the identity checks on the BIR website.</p>
+<a class="go" href="https://revie.bir.gov.ph/chat-agent/tin-inquiry" target="_blank" rel="noopener noreferrer">Open BIR TIN Inquiry ↗</a>
+<p class="hint">revie.bir.gov.ph · Opens in a new tab</p>
+</section>
+<section class="other" hidden>
+<h2>A name alone can’t confirm registration</h2>
+<p>Ask the person to provide their TIN and registered details through a private channel. If they don’t know their TIN, they can use BIR’s TIN Inquiry service themselves.</p>
+<p>Once you have the details and permission to verify them, choose <b>I have a TIN</b>.</p>
+</section>
+</div>
+<details><summary>What if ORUS finds no match?</summary><p>Check the digits, name spelling, suffix and birth date. A mismatch does not establish that the person has no BIR record. If the details still do not match, ask the taxpayer to confirm their registration with BIR.</p></details>
+<details><summary>What if the official page won’t open?</summary><p>Visit the <a href="https://orus.bir.gov.ph/home" target="_blank" rel="noopener noreferrer">ORUS homepage</a> and select Verify TIN, or look for Revie on the <a href="https://www.bir.gov.ph/" target="_blank" rel="noopener noreferrer">BIR website</a>. An unavailable service means the check is incomplete.</p></details>
+</article>
+<footer>This local guide collects and saves no personal information.</footer>
+</main>
+<script>
+const launch = document.getElementById('launch');
+launch.onclick = event => {
+  if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+  event.preventDefault();
+  window.open(launch.href, '_blank', 'popup,noopener,noreferrer,width=1024,height=780,resizable=yes,scrollbars=yes');
+};
+const buttons = document.querySelectorAll('nav button');
+const panels = document.querySelectorAll('section');
+buttons.forEach((button,index) => button.onclick = () => {
+
+  buttons.forEach((item,i) => item.setAttribute('aria-pressed',String(i===index)));
+  panels.forEach((panel,i) => panel.hidden = i!==index);
+});
+function updateProgress(){
+ const n=document.querySelectorAll('input:checked').length;
+ document.querySelector('progress').value=n;
+ document.getElementById('count').textContent=n+' of 4 ready';
+}
+document.querySelectorAll('input').forEach(box=>box.onchange=updateProgress);
+window.addEventListener('pageshow',updateProgress);
+</script>
+</html>
+
+
